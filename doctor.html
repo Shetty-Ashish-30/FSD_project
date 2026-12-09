@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#294b78" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>MediAssist | Doctor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    [hidden]{display:none!important}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f4f7fb;color:#20324b;font-family:'DM Sans',sans-serif}
+    .portal-page{min-height:100vh}
+    .portal-top{height:76px;background:#fff;border-bottom:1px solid #e3e9f1;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,56px)}
+    .portal-brand{font:800 20px Manrope,sans-serif;color:#203b61;text-decoration:none;display:flex;align-items:center;gap:10px}
+    .portal-brand b{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#294b78;color:#fff;font-size:24px}
+    .portal-links{display:flex;gap:10px;flex-wrap:wrap}
+    .portal-links a{color:#52647d;text-decoration:none;font-size:13px;font-weight:700;padding:10px 13px;border-radius:9px}
+    .portal-links a.active,.portal-links a:hover{background:#edf2f8;color:#294b78}
+    .portal-main{max-width:1160px;margin:34px auto;padding:0 22px 50px}
+    .portal-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:24px}
+    .portal-heading .eyebrow{font-size:11px;letter-spacing:1.6px;color:#6c7e96;font-weight:800}
+    .portal-heading h1{font:800 clamp(26px,4vw,34px) Manrope,sans-serif;margin:8px 0;color:#1d3557}
+    .portal-heading p{margin:0;color:#718096;line-height:1.6}
+    .doctor-picker{display:grid;gap:6px;font-size:12px;font-weight:700;color:#52647d}
+    .doctor-picker select{padding:10px 12px;border:1px solid #d4deea;border-radius:10px;background:#fff;font:600 13px 'DM Sans',sans-serif;color:#203b61;min-width:210px}
+    .portal-card{background:#fff;border:1px solid #e1e8f0;border-radius:16px;padding:22px;box-shadow:0 8px 24px #203b610a;margin-bottom:18px}
+    .portal-card h2,.portal-card h3{font-family:Manrope,sans-serif;color:#203b61;margin:0 0 10px}
+    .portal-card p{color:#6b7c91;line-height:1.65;margin-top:0}
+    .portal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:18px}
+    .portal-stat{background:#fff;border:1px solid #e1e8f0;border-radius:15px;padding:20px}
+    .portal-stat span{font-size:12px;color:#718096;font-weight:700}
+    .portal-stat strong{display:block;color:#294b78;font:800 30px Manrope,sans-serif;margin-top:8px}
+    .portal-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
+    .portal-form label{display:grid;gap:7px;color:#52647d;font-size:13px;font-weight:700}
+    .portal-form input,.portal-form select{padding:12px;border:1px solid #dce4ed;border-radius:10px;background:#fbfcfe;font:14px 'DM Sans',sans-serif}
+    .portal-btn{border:0;background:#294b78;color:#fff;border-radius:10px;padding:12px 18px;font:700 13px 'DM Sans',sans-serif;cursor:pointer}
+    .portal-btn:hover{background:#203b61}
+    .portal-muted{background:#f1f5f9;border-radius:10px;padding:12px;color:#64748b;font-size:12px;line-height:1.5}
+    .portal-list{display:grid;gap:10px;margin-top:12px}
+    .portal-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px;border:1px solid #e6ebf2;border-radius:12px}
+    .portal-row strong{color:#29415f}
+    .portal-row p{margin:4px 0 0;font-size:12px}
+    .portal-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+    .portal-actions button{border:1px solid #dbe3ed;background:#fff;color:#294b78;padding:8px 11px;border-radius:8px;font-weight:700;cursor:pointer}
+    .portal-actions button:disabled{opacity:.5;cursor:default}
+    .portal-actions .decline-btn{color:#a64b55;border-color:#f0dada}
+    .portal-message{color:#28764d;font-size:13px;margin-top:12px}
+    .portal-message.is-error{color:#a63b3b}
+    .status-pill{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;background:#fff4df;color:#9b6500}
+    .status-pill.confirmed{background:#e6f7ef;color:#13764b}
+    .status-pill.declined{background:#ffeded;color:#a43e3e}
+    .passcode-card{max-width:460px;margin:32px auto}
+    .portal-footer{text-align:center;color:#8190a2;font-size:12px;padding:20px}
+    @media(max-width:700px){
+      .portal-top{height:auto;min-height:70px;align-items:flex-start;flex-direction:column;padding:14px 18px}
+      .portal-links{gap:2px}.portal-links a{padding:8px}
+      .portal-main{margin:22px auto;padding:0 14px 35px}
+      .portal-heading{align-items:flex-start;flex-direction:column}
+      .portal-grid,.portal-form{grid-template-columns:1fr}
+      .portal-row{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="portal-page">
+    <header class="portal-top">
+      <a class="portal-brand" href="index.html"><b>+</b> MediAssist</a>
+      <nav class="portal-links">
+        <a href="index.html">Home</a>
+        <a href="patient.html">Patient</a>
+        <a class="active" href="doctor.html">Doctor</a>
+        <a href="administrator.html">Administrator</a>
+      </nav>
+    </header>
+
+    <main class="portal-main">
+      <section class="portal-card passcode-card" id="doctorPasscodeGate" hidden>
+        <h2>Doctor workspace sign-in</h2>
+        <p>This deployment has a doctor passcode enabled. Enter your passcode to continue.</p>
+        <form id="doctorPasscodeForm" class="portal-form" style="grid-template-columns:1fr">
+          <label>Doctor passcode<input id="doctorPasscodeInput" type="password" placeholder="Enter passcode" required /></label>
+          <button class="portal-btn" type="submit">Unlock Doctor Portal</button>
+        </form>
+        <div id="doctorPasscodeError" class="portal-message is-error" hidden></div>
+      </section>
+
+      <div id="doctorWorkspace">
+        <div class="portal-heading">
+          <div>
+            <div class="eyebrow">DOCTOR</div>
+            <h1>Doctor workspace</h1>
+            <p>Review assigned appointments, log daily attendance, and manage your availability.</p>
+          </div>
+          <label class="doctor-picker">
+            Active doctor profile
+            <select id="doctorProfileSelect">
+              <option>Dr. Riya Sharma</option>
+              <option>Dr. Arjun Mehta</option>
+              <option>Dr. Neha Iyer</option>
+              <option>Dr. Karan Patel</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="portal-grid">
+          <div class="portal-stat"><span>Assigned appointments</span><strong id="docTotalCount">0</strong></div>
+          <div class="portal-stat"><span>Pending review</span><strong id="docPendingCount">0</strong></div>
+          <div class="portal-stat"><span>Confirmed appointments</span><strong id="docConfirmedCount">0</strong></div>
+        </div>
+
+        <section class="portal-card">
+          <h2>Assigned appointment requests</h2>
+          <p>Live requests assigned to <strong id="activeDoctorLabel">Dr. Riya Sharma</strong>.</p>
+          <div class="portal-list" id="doctorAppointmentsList">
+            <p class="portal-muted">Loading appointments…</p>
+          </div>
+        </section>
+
+        <section class="portal-card">
+          <h2>Attendance</h2>
+          <p>Update your attendance status for today.</p>
+          <form id="attendanceForm" class="portal-form">
+            <label>Today's status
+              <select id="attendance">
+                <option>Present</option>
+                <option>Busy</option>
+                <option>On leave</option>
+                <option>Not available</option>
+              </select>
+            </label>
+            <div><button class="portal-btn" type="submit">Save attendance</button></div>
+          </form>
+          <div id="attendanceResult" class="portal-message"></div>
+          <div id="attendanceHistory" class="portal-list"></div>
+        </section>
+
+        <section class="portal-card">
+          <h2>My availability</h2>
+          <form id="doctorAvailability" class="portal-form">
+            <label>Hospital
+              <select id="availableHospital">
+                <option>GreenLife Medical Centre</option>
+                <option>CityCare Hospital</option>
+                <option>Sunrise Community Hospital</option>
+              </select>
+            </label>
+            <label>Available day
+              <select id="availableDay">
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+                <option>Saturday</option>
+              </select>
+            </label>
+            <label>From<input id="availableFrom" type="time" value="09:00" required /></label>
+            <label>To<input id="availableTo" type="time" value="17:00" required /></label>
+            <label>Appointment duration
+              <select id="availableSlot">
+                <option value="15">15 minutes</option>
+                <option value="30" selected>30 minutes</option>
+                <option value="45">45 minutes</option>
+                <option value="60">60 minutes</option>
+              </select>
+            </label>
+            <div><button class="portal-btn" type="submit">Save availability</button></div>
+          </form>
+          <div id="doctorAvailabilityResult" class="portal-message"></div>
+          <div id="doctorSchedulesList" class="portal-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="portal-footer">© 2026 MediAssist AI · Doctor Workspace</footer>
+  </div>
+  <script src="doctor.js"></script>
+</body>
+</html>

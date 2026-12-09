@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087f78">
+  <meta name="description" content="MediAssist — Book doctor appointments, review lab report terms with AI, manage doctor schedules, and administer clinic requests.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>MediAssist | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f5f9f8;color:#18343c;font-family:'DM Sans',sans-serif}
+    a{text-decoration:none;color:inherit}
+    .site-header{height:auto;min-height:76px;background:#fff;border-bottom:1px solid #e3eeeb;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px clamp(18px,5vw,72px);position:sticky;top:0;z-index:5}
+    .brand{display:flex;align-items:center;gap:11px;font:800 20px Manrope,sans-serif;color:#173c42}
+    .brand-mark{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:#087f78;color:#fff;font-size:26px}
+    .nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+    .nav a{padding:10px 13px;border-radius:9px;color:#587078;font-size:13px;font-weight:700}
+    .nav a:hover,.nav a.active{background:#eaf6f3;color:#087f78}
+    .page{max-width:1150px;margin:auto;padding:36px 22px 55px}
+    .home-notice{margin-bottom:20px;padding:13px 18px;border-radius:14px;border:1px solid #bde3d9;background:#eaf7f3;color:#125951;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px}
+    .home-notice[hidden]{display:none}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;padding:clamp(25px,5vw,55px);border:1px solid #dcebe7;border-radius:24px;background:linear-gradient(120deg,#eaf7f2,#f5fbfa 58%,#edf4ff);overflow:hidden}
+    .eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:800;color:#087f78}
+    .hero h1{font:800 clamp(32px,5vw,52px)/1.08 Manrope,sans-serif;letter-spacing:-1.6px;margin:14px 0;color:#173c42}
+    .hero h1 span{color:#087f78}
+    .hero p{max-width:570px;color:#60777c;line-height:1.75;font-size:15px}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border-radius:10px;font-size:13px;font-weight:800;background:#087f78;color:#fff}
+    .btn.secondary{background:#fff;color:#087f78;border:1px solid #cfe5df}
+    .hero-art{min-height:220px;display:grid;place-items:center;position:relative}
+    .hero-art .circle{width:205px;height:205px;border-radius:50%;background:#d8eee6;display:grid;place-items:center;color:#087f78;font-size:96px;font-weight:400;box-shadow:0 0 0 22px #ffffff70}
+    .hero-art .plus{position:absolute;right:12%;top:12%;background:white;border-radius:15px;padding:13px 20px;color:#087f78;font-size:34px;box-shadow:0 8px 25px #245f5015}
+    .section-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-end;margin:34px 0 15px}
+    .section-head h2{font:800 24px Manrope,sans-serif;margin:0;color:#1c4147}
+    .section-head p{margin:6px 0 0;color:#70858a;font-size:13px}
+    .portal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .portal-card{background:#fff;border:1px solid #e0ebe8;border-radius:16px;padding:21px;box-shadow:0 7px 22px #183b3c08;transition:transform .15s,border-color .15s}
+    .portal-card:hover{transform:translateY(-3px);border-color:#a9d7ca}
+    .portal-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e8f6f1;color:#087f78;font-size:22px;margin-bottom:14px}
+    .portal-card h3{font:800 17px Manrope,sans-serif;margin:0 0 7px;color:#1c4147}
+    .portal-card p{font-size:12px;line-height:1.65;color:#72868a;margin:0 0 15px}
+    .portal-card strong{color:#087f78;font-size:12px}
+    .tips{margin-top:30px;padding:23px 25px;border-radius:17px;background:#fff;border:1px solid #e0ebe8;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .tip-copy{max-width:780px}
+    .tip-label{color:#087f78;font-weight:800;letter-spacing:1px;font-size:10px}
+    .tip-copy h3{font:800 19px Manrope,sans-serif;margin:7px 0;color:#1c4147}
+    .tip-copy p{margin:0;color:#6e8286;font-size:13px;line-height:1.6}
+    .tip-next{border:1px solid #d4e7e1;background:#f4faf7;color:#087f78;padding:10px 13px;border-radius:9px;font-weight:800;cursor:pointer;white-space:nowrap}
+    .footer{text-align:center;color:#8a9a9d;font-size:11px;padding:27px 10px 5px}
+    .footer a{color:#087f78;font-weight:700}
+    @media(max-width:760px){
+      .site-header{align-items:flex-start;flex-direction:column}
+      .nav{gap:2px}.nav a{padding:8px}
+      .page{padding:22px 13px 35px}
+      .hero{grid-template-columns:1fr;padding:24px}
+      .hero-art{min-height:160px}.hero-art .circle{width:145px;height:145px;font-size:72px}
+      .portal-grid{grid-template-columns:1fr}
+      .section-head{align-items:flex-start;flex-direction:column}
+      .tips{align-items:flex-start;flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">+</span><span>MediAssist</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="active" href="index.html">Home</a>
+      <a href="patient.html">Patient</a>
+      <a href="doctor.html">Doctor</a>
+      <a href="administrator.html">Administrator</a>
+    </nav>
+  </header>
+  <main class="page">
+    <div class="home-notice" id="homeNotice" role="status" hidden></div>
+    <section class="hero">
+      <div>
+        <span class="eyebrow">WELCOME TO MEDIASSIST</span>
+        <h1>Healthcare made <span>easier.</span></h1>
+        <p>Find the right portal for your needs. Patients can book appointments and explore health tools, doctors can manage their schedule, and administrators can review requests.</p>
+        <div class="hero-actions">
+          <a class="btn" href="patient.html">Open Patient Portal →</a>
+          <a class="btn secondary" href="#portals">View all portals</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="circle">＋</div><div class="plus">♡</div></div>
+    </section>
+    <div class="section-head" id="portals">
+      <div>
+        <span class="eyebrow">CHOOSE YOUR WORKSPACE</span>
+        <h2>Go to your portal</h2>
+        <p>Each portal has its own page and simple navigation.</p>
+      </div>
+    </div>
+    <section class="portal-grid" aria-label="Portal links">
+      <a class="portal-card" href="patient.html"><div class="portal-icon">♡</div><h3>Patient Portal</h3><p>Request a doctor appointment, track your booking status, review lab reports and share feedback.</p><strong>Open Patient Portal →</strong></a>
+      <a class="portal-card" href="doctor.html"><div class="portal-icon">＋</div><h3>Doctor Portal</h3><p>Review assigned appointments, update daily attendance and set your weekly availability.</p><strong>Open Doctor Portal →</strong></a>
+      <a class="portal-card" href="administrator.html"><div class="portal-icon">▦</div><h3>Administrator Portal</h3><p>Review appointment requests, manage availability, view attendance and read patient feedback.</p><strong>Open Administrator Portal →</strong></a>
+    </section>
+    <section class="tips" aria-labelledby="tipTitle">
+      <div class="tip-copy">
+        <span class="tip-label">EVERYDAY HEALTH TIP</span>
+        <h3 id="tipTitle">Take short movement breaks</h3>
+        <p id="tipText">Stand up, stretch gently or take a short walk when you have been sitting for a long time. Choose activity that is appropriate for your health.</p>
+      </div>
+      <button class="tip-next" type="button" id="nextTip">Another tip →</button>
+    </section>
+    <footer class="footer">© 2026 MediAssist AI · General information does not replace professional medical advice.</footer>
+  </main>
+  <script src="home.js"></script>
+</body>
+</html>
